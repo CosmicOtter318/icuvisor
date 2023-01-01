@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "athlete_id": {
+      "description": "Target athlete; defaults to selected athlete in coach mode, or the only athlete otherwise. Format: i12345 or 12345.",
+      "type": "string"
+    },
+    "folder_id": {
+      "description": "Required intervals.icu workout-library folder or plan ID. The public API lists all workouts, and icuvisor filters by this folder_id.",
+      "type": "string"
+    },
+    "include_full": {
+      "default": false,
+      "description": "When true, include each raw upstream workout_doc object verbatim. Default mode returns only workout_doc_summary.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "folder_id"
+  ],
+  "type": "object"
+}

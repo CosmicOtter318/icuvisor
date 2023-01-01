@@ -1,0 +1,490 @@
+[
+  {
+    "name": "add_activity_message",
+    "group": "activities",
+    "tier": "core",
+    "safety": "write",
+    "summary": "Append a non-destructive comment/message to one activity when write tools are enabled.",
+    "anchor": "add_activity_message"
+  },
+  {
+    "name": "delete_activity",
+    "group": "activities",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one activity by activity_id.",
+    "anchor": "delete_activity"
+  },
+  {
+    "name": "get_activities",
+    "group": "activities",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Scan an athlete-local date window and return a paginated activity index: terse unit-disambiguated summary rows with IDs, source/device hints, tags, custom_fields, and Strava-unavailable markers.",
+    "anchor": "get_activities"
+  },
+  {
+    "name": "get_activity_details",
+    "group": "activities",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get one activity's terse metadata and metrics by activity_id, including upstream activity tags when returned, calories_burned as active/exercise calories (distinct from wellness kcal_consumed), carbs_ingested_g for athlete-logged carb intake, carbs_used_g for upstream carbs-burned estimate, and custom_fields for athlete-defined activity custom fields when upstream provides them.",
+    "anchor": "get_activity_details"
+  },
+  {
+    "name": "get_activity_histogram",
+    "group": "activities",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks for a single activity's power, heart-rate, or pace distribution; do not fetch get_activity_streams samples and bin them in chat.",
+    "anchor": "get_activity_histogram"
+  },
+  {
+    "name": "get_activity_intervals",
+    "group": "activities",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get analyzed intervals for one activity by activity_id, including scalar custom interval fields such as lactate under custom_fields when upstream includes them.",
+    "anchor": "get_activity_intervals"
+  },
+  {
+    "name": "get_activity_messages",
+    "group": "activities",
+    "tier": "core",
+    "safety": "read",
+    "summary": "List comments and notes on one activity by activity_id.",
+    "anchor": "get_activity_messages"
+  },
+  {
+    "name": "get_activity_splits",
+    "group": "activities",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get manual or virtual per-km/per-mile activity splits by activity_id.",
+    "anchor": "get_activity_splits"
+  },
+  {
+    "name": "get_activity_streams",
+    "group": "activities",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Get canonical activity stream channels by activity_id.",
+    "anchor": "get_activity_streams"
+  },
+  {
+    "name": "get_extended_metrics",
+    "group": "activities",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Get one activity's upstream-exposed extended metrics by activity_id.",
+    "anchor": "get_extended_metrics"
+  },
+  {
+    "name": "set_activity_intervals",
+    "group": "activities",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Set or correct the interval structure on one completed activity by writing a structured workout_doc as the activity's description; intervals.icu re-parses the DSL into rendered intervals overlaid on the recording.",
+    "anchor": "set_activity_intervals"
+  },
+  {
+    "name": "update_activity",
+    "group": "activities",
+    "tier": "core",
+    "safety": "write",
+    "summary": "Rename and/or replace the free-text description of one completed activity by activity_id.",
+    "anchor": "update_activity"
+  },
+  {
+    "name": "analyze_correlation",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks whether two analysis metrics are correlated or lagged together; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "analyze_correlation"
+  },
+  {
+    "name": "analyze_distribution",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks for an analysis metric's distribution, histogram, quantiles, or outliers; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "analyze_distribution"
+  },
+  {
+    "name": "analyze_efforts_delta",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks about named best-effort curve buckets (for example 5 min power, 20 min HR, or 5k pace) and current-vs-baseline deltas; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "analyze_efforts_delta"
+  },
+  {
+    "name": "analyze_trend",
+    "group": "analyzers",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Use when the prompt asks for slope or rolling trend direction over time for one analysis metric; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "analyze_trend"
+  },
+  {
+    "name": "compute_activity_segment_stats",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks for mean, median, p90, normalized power, intensity factor, drift, or decoupling over an explicit activity segment, including first-vs-last distance comparisons, as the analyzer-family raw-stream exception; do not fetch get_activity_streams samples and reduce them in chat.",
+    "anchor": "compute_activity_segment_stats"
+  },
+  {
+    "name": "compute_baseline",
+    "group": "analyzers",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Use when the prompt asks whether current metric values are unusual relative to a historical baseline via z-score/status bands; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "compute_baseline"
+  },
+  {
+    "name": "compute_compliance_rate",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks how well completed activities matched scheduled workouts, targets, sport, or event type; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "compute_compliance_rate"
+  },
+  {
+    "name": "compute_load_balance",
+    "group": "analyzers",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks whether training distribution is polarized, pyramidal, threshold-heavy, or balanced across low/moderate/high intensity; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "compute_load_balance"
+  },
+  {
+    "name": "compute_zone_time",
+    "group": "analyzers",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Use when the prompt asks for zone-time totals or intensity distribution (seconds/share in Z1-Zn) across activities in a date window; do not fetch get_* rows or streams and reduce them in chat.",
+    "anchor": "compute_zone_time"
+  },
+  {
+    "name": "list_athletes",
+    "group": "coach",
+    "tier": "core",
+    "safety": "read",
+    "summary": "List the coach-mode roster configured for this icuvisor server.",
+    "anchor": "list_athletes"
+  },
+  {
+    "name": "select_athlete",
+    "group": "coach",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Select the default target athlete for subsequent coach-mode tool calls in this MCP session.",
+    "anchor": "select_athlete"
+  },
+  {
+    "name": "create_custom_item",
+    "group": "custom-items",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Create one custom item definition.",
+    "anchor": "create_custom_item"
+  },
+  {
+    "name": "delete_custom_item",
+    "group": "custom-items",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one custom item definition by item_id.",
+    "anchor": "delete_custom_item"
+  },
+  {
+    "name": "get_custom_item_by_id",
+    "group": "custom-items",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Fetch one custom item by item_id and preserve its full content payload.",
+    "anchor": "get_custom_item_by_id"
+  },
+  {
+    "name": "get_custom_items",
+    "group": "custom-items",
+    "tier": "full",
+    "safety": "read",
+    "summary": "List custom item definitions such as charts, fields, streams, panels, histograms, maps, and zones.",
+    "anchor": "get_custom_items"
+  },
+  {
+    "name": "update_custom_item",
+    "group": "custom-items",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Update one custom item definition by item_id with sparse fields only.",
+    "anchor": "update_custom_item"
+  },
+  {
+    "name": "add_or_update_event",
+    "group": "events",
+    "tier": "core",
+    "safety": "write",
+    "summary": "Create or update a non-destructive calendar event such as a planned workout, race, or note.",
+    "anchor": "add_or_update_event"
+  },
+  {
+    "name": "delete_event",
+    "group": "events",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one calendar event by event_id.",
+    "anchor": "delete_event"
+  },
+  {
+    "name": "delete_events_by_date_range",
+    "group": "events",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete calendar events in a required athlete-local YYYY-MM-DD start_date/end_date range, optionally filtered by category.",
+    "anchor": "delete_events_by_date_range"
+  },
+  {
+    "name": "get_event_by_id",
+    "group": "events",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Fetch a single calendar event detail by event_id.",
+    "anchor": "get_event_by_id"
+  },
+  {
+    "name": "get_events",
+    "group": "events",
+    "tier": "core",
+    "safety": "read",
+    "summary": "List calendar events across a bounded athlete-local YYYY-MM-DD date range.",
+    "anchor": "get_events"
+  },
+  {
+    "name": "link_activity_to_event",
+    "group": "events",
+    "tier": "core",
+    "safety": "write",
+    "summary": "Manually pair one completed activity with one planned calendar event when intervals.icu auto-pairing misses (forum #97).",
+    "anchor": "link_activity_to_event"
+  },
+  {
+    "name": "resolve_calendar_dates",
+    "group": "events",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Resolve athlete-local calendar anchors before planning, scheduling, or answering date-sensitive prompts such as today, tomorrow, next week, or N days from today.",
+    "anchor": "resolve_calendar_dates"
+  },
+  {
+    "name": "get_best_efforts",
+    "group": "fitness",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get upstream best efforts grouped by sport and default/requested power, heart-rate, and pace buckets.",
+    "anchor": "get_best_efforts"
+  },
+  {
+    "name": "get_fitness",
+    "group": "fitness",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get CTL, ATL, and TSB fitness trends for a local date range.",
+    "anchor": "get_fitness"
+  },
+  {
+    "name": "get_fitness_projection",
+    "group": "fitness",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Use when the prompt asks to project CTL, ATL, or TSB forward; do not fetch get_fitness rows and model the curve in chat.",
+    "anchor": "get_fitness_projection"
+  },
+  {
+    "name": "get_hr_curves",
+    "group": "fitness",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Get upstream-computed heart-rate best-effort curves for a date range.",
+    "anchor": "get_hr_curves"
+  },
+  {
+    "name": "get_pace_curves",
+    "group": "fitness",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Get upstream-computed pace best-effort curves for a date range.",
+    "anchor": "get_pace_curves"
+  },
+  {
+    "name": "get_power_curves",
+    "group": "fitness",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Get the upstream-computed mean-maximal power curve for a date range.",
+    "anchor": "get_power_curves"
+  },
+  {
+    "name": "get_today",
+    "group": "fitness",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Answer how's today looking with one terse daily digest: today's CTL/ATL/TSB fitness, wellness, completed activities, planned events, and NOTE/race annotations.",
+    "anchor": "get_today"
+  },
+  {
+    "name": "get_training_summary",
+    "group": "fitness",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get aggregated training volume, neutral training load, sRPE, and upstream zone-order totals for a local date range.",
+    "anchor": "get_training_summary"
+  },
+  {
+    "name": "icuvisor_check_server_version",
+    "group": "meta",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Check whether the MCP client is using stale icuvisor tool descriptions after an upgrade.",
+    "anchor": "icuvisor_check_server_version"
+  },
+  {
+    "name": "icuvisor_list_advanced_capabilities",
+    "group": "meta",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Use only when the user asks what other icuvisor tools are available or when a requested advanced/delete capability is not visible in the current tool catalog.",
+    "anchor": "icuvisor_list_advanced_capabilities"
+  },
+  {
+    "name": "delete_gear",
+    "group": "settings",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one gear item by gear_id.",
+    "anchor": "delete_gear"
+  },
+  {
+    "name": "delete_sport_settings",
+    "group": "settings",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one sport-settings definition by sport_settings_id.",
+    "anchor": "delete_sport_settings"
+  },
+  {
+    "name": "get_athlete_profile",
+    "group": "settings",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get the configured athlete profile, FTP/thresholds, zones, and sport settings from intervals.icu.",
+    "anchor": "get_athlete_profile"
+  },
+  {
+    "name": "get_gear_list",
+    "group": "settings",
+    "tier": "full",
+    "safety": "read",
+    "summary": "List the athlete's intervals.icu gear with IDs and human-readable names for resolving activity gear_id fields.",
+    "anchor": "get_gear_list"
+  },
+  {
+    "name": "update_sport_settings",
+    "group": "settings",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Update one sport's FTP, threshold heart rate, threshold pace, or zone definitions.",
+    "anchor": "update_sport_settings"
+  },
+  {
+    "name": "get_wellness_data",
+    "group": "wellness",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Get daily wellness rows for a local date range with distinct sleepQuality, sleepScore, sleepSecs, nutrition keys calories_intake/carbs_g/protein_g/fat_g when present, custom fields, native provider sidecars, and provider-native provenance scale labels for sleep/readiness.",
+    "anchor": "get_wellness_data"
+  },
+  {
+    "name": "update_wellness",
+    "group": "wellness",
+    "tier": "core",
+    "safety": "write",
+    "summary": "Update one athlete-local wellness row with sparse manual fields: subjective scales, measurements, injury text, and locked; legacy feel remains in the input schema for compatibility but rejects with field_not_writable: feel (not accepted by intervals.icu wellness write), device-owned sleepScore rejects with field_not_writable: sleepScore (device-managed), and _native rejects with field_not_writable: _native (bridge-managed).",
+    "anchor": "update_wellness"
+  },
+  {
+    "name": "apply_training_plan",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Apply a workout-library training plan to the athlete calendar from an anchor start date.",
+    "anchor": "apply_training_plan"
+  },
+  {
+    "name": "create_workout",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Create a reusable workout-library template, not a calendar event.",
+    "anchor": "create_workout"
+  },
+  {
+    "name": "delete_workout",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "delete",
+    "summary": "Delete one reusable workout-library template by workout_id.",
+    "anchor": "delete_workout"
+  },
+  {
+    "name": "get_planning_context",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Fetch read-only weekly planning context without creating an ATP or calendar writes: athlete-local week events/workouts, active training-plan assignment summary, current fitness context, upcoming races, and caveats.",
+    "anchor": "get_planning_context"
+  },
+  {
+    "name": "get_training_plan",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "read",
+    "summary": "Fetch the athlete's active training-plan assignment, not calendar events or workout-library templates.",
+    "anchor": "get_training_plan"
+  },
+  {
+    "name": "get_workout_library",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "read",
+    "summary": "List workout-library folders and plans, not calendar events or the active training-plan assignment.",
+    "anchor": "get_workout_library"
+  },
+  {
+    "name": "get_workouts_in_folder",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "read",
+    "summary": "List workout-library templates inside one folder or plan by folder_id.",
+    "anchor": "get_workouts_in_folder"
+  },
+  {
+    "name": "update_workout",
+    "group": "workout-library",
+    "tier": "full",
+    "safety": "write",
+    "summary": "Update one reusable workout-library template by workout_id with sparse fields only.",
+    "anchor": "update_workout"
+  },
+  {
+    "name": "validate_workout",
+    "group": "workout-library",
+    "tier": "core",
+    "safety": "read",
+    "summary": "Validate an intervals.icu workout description, a structured workout_doc, or both, and return the canonical merged DSL plus estimated duration that icuvisor would submit on a write.",
+    "anchor": "validate_workout"
+  }
+]

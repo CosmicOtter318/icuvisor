@@ -1,0 +1,312 @@
+{
+  "additionalProperties": false,
+  "examples": [
+    {
+      "category": "NOTE",
+      "date": "2026-06-12",
+      "description": "Breakfast: oatmeal and banana. Lunch: rice bowl. Carry 90 g carbs/hour for the long ride.",
+      "name": "Race-week nutrition plan"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-15",
+      "description": "Flight lands at 14:20. Pack pedals, charger, spare cleats, bottles, and race license.",
+      "name": "Travel logistics"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-17",
+      "description": "Take resting HR after waking, do 10 minutes mobility, and log sleep quality before training.",
+      "name": "Daily reminder"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-18",
+      "description": "Athlete reported tight calves; keep Thursday aerobic and reassess before intensity.",
+      "name": "Coach annotation"
+    },
+    {
+      "category": "WORKOUT",
+      "date": "2026-06-16",
+      "indoor": true,
+      "moving_time_seconds": 4200,
+      "name": "Sweet spot repeats",
+      "tags": [
+        "sweet-spot",
+        "indoor"
+      ],
+      "target_load": 72,
+      "type": "Ride",
+      "workout_doc": {
+        "steps": [
+          {
+            "description": "Warm up",
+            "duration": 600,
+            "power": {
+              "units": "PERCENT_FTP",
+              "value": 60
+            }
+          },
+          {
+            "description": "Main set",
+            "reps": 3,
+            "steps": [
+              {
+                "duration": 480,
+                "power": {
+                  "units": "PERCENT_FTP",
+                  "value": 88
+                }
+              },
+              {
+                "duration": 240,
+                "power": {
+                  "units": "PERCENT_FTP",
+                  "value": 55
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "RACE_A",
+      "date": "2026-09-13",
+      "description": "A race. Confirm taper, fueling, pacing, and weather plan before adding workouts around it.",
+      "distance_meters": 42195,
+      "elapsed_time_seconds": 10800,
+      "name": "Goal marathon",
+      "tags": [
+        "race",
+        "goal-race"
+      ],
+      "target_load": 210,
+      "type": "Run"
+    },
+    {
+      "category": "RACE_B",
+      "date": "2026-06-21",
+      "description": "B race. Practice breakfast, warm-up, and even pacing.",
+      "distance_meters": 10000,
+      "elapsed_time_seconds": 3300,
+      "event_id": "evt-example-42",
+      "include_full": true,
+      "name": "10K tune-up race",
+      "tags": [
+        "race",
+        "tune-up"
+      ],
+      "target_load": 85,
+      "type": "Run"
+    },
+    {
+      "category": "RACE_C",
+      "date": "2026-05-30",
+      "description": "C race. Treat as skills practice; keep surrounding plan priority higher.",
+      "distance_meters": 40000,
+      "moving_time_seconds": 5400,
+      "name": "Local criterium practice",
+      "tags": [
+        "race",
+        "practice"
+      ],
+      "target_load": 95,
+      "type": "Ride"
+    }
+  ],
+  "input_examples": [
+    {
+      "category": "NOTE",
+      "date": "2026-06-12",
+      "description": "Breakfast: oatmeal and banana. Lunch: rice bowl. Carry 90 g carbs/hour for the long ride.",
+      "name": "Race-week nutrition plan"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-15",
+      "description": "Flight lands at 14:20. Pack pedals, charger, spare cleats, bottles, and race license.",
+      "name": "Travel logistics"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-17",
+      "description": "Take resting HR after waking, do 10 minutes mobility, and log sleep quality before training.",
+      "name": "Daily reminder"
+    },
+    {
+      "category": "NOTE",
+      "date": "2026-06-18",
+      "description": "Athlete reported tight calves; keep Thursday aerobic and reassess before intensity.",
+      "name": "Coach annotation"
+    },
+    {
+      "category": "WORKOUT",
+      "date": "2026-06-16",
+      "indoor": true,
+      "moving_time_seconds": 4200,
+      "name": "Sweet spot repeats",
+      "tags": [
+        "sweet-spot",
+        "indoor"
+      ],
+      "target_load": 72,
+      "type": "Ride",
+      "workout_doc": {
+        "steps": [
+          {
+            "description": "Warm up",
+            "duration": 600,
+            "power": {
+              "units": "PERCENT_FTP",
+              "value": 60
+            }
+          },
+          {
+            "description": "Main set",
+            "reps": 3,
+            "steps": [
+              {
+                "duration": 480,
+                "power": {
+                  "units": "PERCENT_FTP",
+                  "value": 88
+                }
+              },
+              {
+                "duration": 240,
+                "power": {
+                  "units": "PERCENT_FTP",
+                  "value": 55
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "RACE_A",
+      "date": "2026-09-13",
+      "description": "A race. Confirm taper, fueling, pacing, and weather plan before adding workouts around it.",
+      "distance_meters": 42195,
+      "elapsed_time_seconds": 10800,
+      "name": "Goal marathon",
+      "tags": [
+        "race",
+        "goal-race"
+      ],
+      "target_load": 210,
+      "type": "Run"
+    },
+    {
+      "category": "RACE_B",
+      "date": "2026-06-21",
+      "description": "B race. Practice breakfast, warm-up, and even pacing.",
+      "distance_meters": 10000,
+      "elapsed_time_seconds": 3300,
+      "event_id": "evt-example-42",
+      "include_full": true,
+      "name": "10K tune-up race",
+      "tags": [
+        "race",
+        "tune-up"
+      ],
+      "target_load": 85,
+      "type": "Run"
+    },
+    {
+      "category": "RACE_C",
+      "date": "2026-05-30",
+      "description": "C race. Treat as skills practice; keep surrounding plan priority higher.",
+      "distance_meters": 40000,
+      "moving_time_seconds": 5400,
+      "name": "Local criterium practice",
+      "tags": [
+        "race",
+        "practice"
+      ],
+      "target_load": 95,
+      "type": "Ride"
+    }
+  ],
+  "properties": {
+    "athlete_id": {
+      "description": "Target athlete; defaults to selected athlete in coach mode, or the only athlete otherwise. Format: i12345 or 12345.",
+      "type": "string"
+    },
+    "category": {
+      "description": "Required upstream event category. Documented upstream categories include WORKOUT, RACE_A, RACE_B, RACE_C, NOTE, PLAN, HOLIDAY, SICK, INJURED, SET_EFTP, FITNESS_DAYS, SEASON_START, TARGET, SET_FITNESS; see icuvisor://event-categories. Custom athlete/account category values are passed through.",
+      "type": "string"
+    },
+    "date": {
+      "description": "Required athlete-local event date as YYYY-MM-DD; interpreted in the configured athlete timezone.",
+      "type": "string"
+    },
+    "description": {
+      "description": "Optional replacement for the upstream event description/DSL, not append-only notes. Omit on updates to leave unchanged. For WORKOUT updates, supplying description without workout_doc can replace existing structured steps; include the desired workout_doc to preserve or merge structure. Preserved verbatim, including whitespace and line breaks. May be supplied with workout_doc; use the \u003c!-- icuvisor:steps --\u003e sentinel on its own line to choose where serialized steps are inserted.",
+      "type": "string"
+    },
+    "distance_meters": {
+      "description": "Optional planned distance in meters when supported upstream.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "elapsed_time_seconds": {
+      "description": "Optional planned elapsed duration in seconds when supported upstream.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "event_id": {
+      "description": "Optional upstream event ID to update. Omit to create a new event; this tool never deletes events.",
+      "type": "string"
+    },
+    "external_id": {
+      "description": "Optional non-empty upstream idempotency key. Surrounding whitespace is trimmed; omit or pass blank to leave external_id unchanged/unset. Clearing an existing upstream external_id is not supported.",
+      "type": "string"
+    },
+    "include_full": {
+      "default": false,
+      "description": "When true, include the raw upstream event payload under event.full; default response matches get_event_by_id's terse event shape.",
+      "type": "boolean"
+    },
+    "indoor": {
+      "description": "Optional planned-event indoor/trainer flag. Set true for indoor trainer rides; commonly paired with type VirtualRide, but this boolean controls intervals.icu's Indoor toggle.",
+      "type": "boolean"
+    },
+    "moving_time_seconds": {
+      "description": "Optional planned moving duration in seconds when supported upstream.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "name": {
+      "description": "Event title/name shown on the athlete calendar. Required when creating NOTE events; optional for other supported writes and updates unless upstream requires it.",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Optional replacement event tags, in caller-provided order. Omit to leave unchanged on updates; provide [] to clear all tags.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "target_load": {
+      "description": "Optional planned training load / TSS equivalent when supported upstream.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "type": {
+      "description": "Required for WORKOUT events: upstream sport/activity type such as Ride, Run, Swim, or the athlete account's configured activity type. Surrounding whitespace is trimmed. Used with athlete sport settings to disambiguate structured workout_doc zone targets.",
+      "type": "string"
+    },
+    "workout_doc": {
+      "description": "Optional structured WorkoutDoc. Serialized to the upstream workout DSL and merged with description when both are supplied. For WORKOUT updates, include the desired structured steps when changing prose so the replacement description/DSL preserves the workout structure. In each structured step, description is a label/comment only: do not include duration or distance tokens there; use duration seconds or distance instead. Zone targets are serialized using the WORKOUT type and athlete sport settings, adding metric suffixes such as Z2 Power, Z2 HR, or Z2 Pace when needed. Syntax reference: icuvisor://workout-syntax.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "date",
+    "category"
+  ],
+  "type": "object"
+}

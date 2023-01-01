@@ -1,0 +1,24 @@
+{{ $tools := site.Data.tools }}
+{{ if not $tools }}{{ errorf "web/data/tools.json is missing or empty; run make docs-tools" }}{{ end }}
+{{ $groups := site.Data.tool_groups }}
+{{ if not $groups }}{{ errorf "web/data/tool_groups.yaml is missing or empty" }}{{ end }}
+<div class="tool-list">
+  {{ range $g := $groups }}
+    {{ $rows := where $tools "group" $g.key }}
+    {{ with $rows }}
+    <section class="tool-list-group">
+      <h3>{{ $g.label }}</h3>
+      <dl>
+      {{ range . }}
+        {{ $parts := split .name "_" }}
+        {{ $verb := index $parts 0 }}
+        {{ $rest := "" }}
+        {{ if gt (len $parts) 1 }}{{ $rest = delimit (after 1 $parts) "_" }}{{ end }}
+        <dt><a href="{{ printf "/reference/tools/#%s" .anchor | relURL }}" class="tool-link tool-verb--{{ $verb }}"><code><span class="tool-verb">{{ $verb }}</span>{{ with $rest }}<span class="tool-rest">_{{ . }}</span>{{ end }}</code></a></dt>
+        <dd>{{ .summary }}</dd>
+      {{ end }}
+      </dl>
+    </section>
+    {{ end }}
+  {{ end }}
+</div>

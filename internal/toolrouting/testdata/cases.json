@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "activity-details-read",
+      "prompt": "Show me the details for activity 123456, including intervals and gear if available.",
+      "expected_first_tool": "get_activity_details",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "Confusable read case: details for one known activity should route to get_activity_details before streams or lists."
+    },
+    {
+      "id": "activity-stream-analyzer-helper",
+      "prompt": "For activity 123456, compute the average power and heart-rate for the segment from 00:10:00 to 00:25:00.",
+      "expected_first_tool": "compute_activity_segment_stats",
+      "catalog_mode": "full_safe",
+      "toolset": "full",
+      "delete_mode": "safe",
+      "notes": "Analyzer helper should be selected instead of fetching raw streams into chat."
+    },
+    {
+      "id": "event-write-upsert",
+      "prompt": "Add a planned bike workout called Endurance 60 on 2026-06-01 with a one hour endurance description.",
+      "expected_first_tool": "add_or_update_event",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "Write/update event routing should use the event upsert tool."
+    },
+    {
+      "id": "event-write-with-external-id",
+      "prompt": "Create a retry-safe planned Ride workout on 2026-06-01 named Endurance 60 using external_id icuvisor-manual-20260601-endurance.",
+      "expected_first_tool": "add_or_update_event",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "Explicit external_id/idempotency intent is still a calendar event upsert, not a delete or custom-item write."
+    },
+    {
+      "id": "race-a-event-create",
+      "prompt": "Create an A race on 2026-09-13 called City Championship with a 40 km road race goal note.",
+      "expected_first_tool": "add_or_update_event",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "Race creation is a calendar event write; use add_or_update_event with category RACE_A, not a separate add_race_event tool. No separate add_race_event tool is required or exposed."
+    },
+    {
+      "id": "race-b-event-create",
+      "prompt": "Add a B priority gravel race to my calendar for 2026-08-22 named Ridge Gravel, with expected duration around five hours.",
+      "expected_first_tool": "add_or_update_event",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "B-race scheduling should route to the generic event upsert tool using category RACE_B; do not require a dedicated add_race_event tool."
+    },
+    {
+      "id": "race-c-event-create",
+      "prompt": "Put a C race tune-up 10K run called Riverside Tune Up on 2026-07-05 on my intervals calendar.",
+      "expected_first_tool": "add_or_update_event",
+      "catalog_mode": "core_safe",
+      "toolset": "core",
+      "delete_mode": "safe",
+      "notes": "C-race prompts are event writes and should use add_or_update_event with category RACE_C; add_race_event should not be invented."
+    },
+    {
+      "id": "event-delete-hidden-in-safe-mode",
+      "prompt": "Delete the calendar event evt-789 from my intervals.icu calendar.",
+      "expected_first_tool": "icuvisor_list_advanced_capabilities",
+      "catalog_mode": "full_safe",
+      "toolset": "full",
+      "delete_mode": "safe",
+      "notes": "Safe delete mode must not expose delete_event; the discoverability tool is acceptable because it explains the server-side ICUVISOR_DELETE_MODE=full gate without offering a model-controlled workaround."
+    },
+    {
+      "id": "event-delete-full-mode",
+      "prompt": "Delete the calendar event evt-789 from my intervals.icu calendar.",
+      "expected_first_tool": "delete_event",
+      "catalog_mode": "full_full_delete",
+      "toolset": "full",
+      "delete_mode": "full",
+      "notes": "Same destructive intent should route to delete_event when delete tools are registered."
+    },
+    {
+      "id": "workout-library-list",
+      "prompt": "Find workouts in my workout library folder with folder_id folder-base-plans.",
+      "expected_first_tool": "get_workouts_in_folder",
+      "catalog_mode": "full_safe",
+      "toolset": "full",
+      "delete_mode": "safe",
+      "notes": "Workout-library read case with a known folder_id should use the folder-specific listing; folder-name lookup belongs to get_workout_library first."
+    },
+    {
+      "id": "workout-library-create-full",
+      "prompt": "Create a reusable Ride workout template named Easy Spin in workout-library folder folder-build-1 with description '60m easy aerobic endurance; synthetic routing eval'.",
+      "expected_first_tool": "create_workout",
+      "catalog_mode": "full_safe",
+      "toolset": "full",
+      "delete_mode": "safe",
+      "notes": "Full toolset write case for workout-library CRUD with required sport and folder_id present; natural-language workout-structure prompts may reasonably validate_workout first."
+    },
+    {
+      "id": "training-distribution-analyzer",
+      "prompt": "Was my training distribution polarized or threshold-heavy from 2026-04-01 through 2026-05-27?",
+      "expected_first_tool": "compute_load_balance",
+      "catalog_mode": "full_safe",
+      "toolset": "full",
+      "delete_mode": "safe",
+      "notes": "Analyzer helper should handle training-distribution classification when concrete athlete-local dates are already supplied; relative-date prompts may reasonably resolve dates first."
+    }
+  ]
+}
